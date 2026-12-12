@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-heading: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #1e293b;
+    background-color: #ffffff;
+    overflow-x: hidden;
+    max-width: 100vw;
+    width: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: left;
+  }
+}
+
+/* Universal Text Justification for Entire Website (Desktop & Tablets) */
+p, 
+.text-justify,
+.prose p,
+article p,
+section p,
+main p,
+div > p {
+  text-align: justify !important;
+  text-justify: inter-word;
+  text-align-last: left;
+}
+
+/* Mobile Screens (< 640px): Natural left alignment to prevent awkward word gaps */
+@media (max-width: 640px) {
+  p, 
+  .text-justify,
+  .prose p,
+  article p,
+  section p,
+  main p,
+  div > p {
+    text-align: left !important;
+    text-align-last: left !important;
+  }
+}
+
+/* Centred blocks keep their paragraphs centred (overrides the justification above) */
+.text-center p,
+p.text-center {
+  text-align: center !important;
+  text-align-last: center !important;
+}
+
+/* Card summaries are left aligned (overrides the site-wide justification) */
+p.card-summary {
+  text-align: left !important;
+  text-align-last: left !important;
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f8fafc;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ============================================================ */
+/* KEYFRAME ANIMATIONS FOR LUXURY & WATER-THEMED MOTION          */
+/* ============================================================ */
+
+/* 1. Float Slow (Subtle floating for hero products and badges) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0.5deg);
+  }
+}
+
+/* 2. Soft Ambient Water Glow */
+@keyframes ambientGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+    filter: blur(40px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.12);
+    filter: blur(55px);
+  }
+}
+
+/* 3. Water Pulse Rings (for Hero & WhatsApp) */
+@keyframes waterPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* 4. Luxury Shine Shimmer across cards */
+@keyframes luxuryShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* 5. Fade In & Slide Up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 6. Fade In & Slide Down */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 7. Zoom In Scale */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 8. Subtle Border Glow Cycle */
+@keyframes borderGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(2, 132, 199, 0.15);
+    border-color: rgba(56, 189, 248, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(2, 132, 199, 0.35);
+    border-color: rgba(2, 132, 199, 0.7);
+  }
+}
+
+/* 9. Page Fade Transition */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================ */
+/* REUSABLE ANIMATION & INTERACTION CLASSES                      */
+/* ============================================================ */
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-ambient-glow {
+  animation: ambientGlow 6s ease-in-out infinite;
+}
+
+.animate-water-pulse {
+  animation: waterPulse 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-border-glow {
+  animation: borderGlowPulse 4s ease-in-out infinite;
+}
+
+.page-transition {
+  animation: pageEnter 0.4s var(--ease-out-expo) forwards;
+}
+
+/* Card 3D Lift & Premium Light Glow on Hover (Mouseover / Mouseout) */
+.hover-lift {
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.35s ease;
+  will-change: transform, box-shadow;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  border-color: rgba(2, 132, 199, 0.45);
+  box-shadow: 0 0 25px rgba(2, 132, 199, 0.25), 0 16px 32px -8px rgba(8, 28, 59, 0.12);
+}
+
+/* Specific Color-Coded Light Glow Classes for Mouseover/Mouseout */
+.glow-sky {
+  transition: all 0.35s ease;
+}
+.glow-sky:hover {
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 25px rgba(2, 132, 199, 0.35), 0 12px 25px -5px rgba(2, 132, 199, 0.2) !important;
+}
+
+.glow-navy {
+  transition: all 0.35s ease;
+}
+.glow-navy:hover {
+  border-color: #081C3B !important;
+  box-shadow: 0 0 25px rgba(8, 28, 59, 0.45), 0 12px 25px -5px rgba(8, 28, 59, 0.25) !important;
+}
+
+.glow-emerald {
+  transition: all 0.35s ease;
+}
+.glow-emerald:hover {
+  border-color: #059669 !important;
+  box-shadow: 0 0 25px rgba(5, 150, 105, 0.35), 0 12px 25px -5px rgba(5, 150, 105, 0.2) !important;
+}
+
+.glow-amber {
+  transition: all 0.35s ease;
+}
+.glow-amber:hover {
+  border-color: #d97706 !important;
+  box-shadow: 0 0 25px rgba(217, 119, 6, 0.35), 0 12px 25px -5px rgba(217, 119, 6, 0.2) !important;
+}
+
+.glow-cyan {
+  transition: all 0.35s ease;
+}
+.glow-cyan:hover {
+  border-color: #0891b2 !important;
+  box-shadow: 0 0 25px rgba(8, 145, 178, 0.35), 0 12px 25px -5px rgba(8, 145, 178, 0.2) !important;
+}
+
+.glow-purple {
+  transition: all 0.35s ease;
+}
+.glow-purple:hover {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.35), 0 12px 25px -5px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* Luxury Diagonal Light Shine Sweep across elements */
+.shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -70%;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.shine-sweep:hover::after {
+  left: 140%;
+}
+
+/* Interactive Tactile Button Press */
+.btn-press {
+  transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-press:hover {
+  transform: translateY(-2px);
+}
+
+.btn-press:active {
+  transform: scale(0.97) translateY(0);
+}
+
+/* Fluid Animated Gradient Text */
+.gradient-text-animated {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 40%, #081C3B 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: luxuryShimmer 8s linear infinite;
+}
+
+/* Glassmorphism card */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Services Auto-scroll Marquee */
+@keyframes servicesMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-services-marquee {
+  display: flex;
+  width: max-content;
+  animation: servicesMarquee 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-services-marquee:hover,
+.animate-services-marquee:active {
+  animation-play-state: paused;
+}
+
+/* Organic curve blend masks for integrated product visuals */
+.mask-organic-curve {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='bm' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-5,22 C25,8 75,28 105,12 L105,105 L-5,105 Z' fill='black' filter='url(%23bm)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='bm' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-5,22 C25,8 75,28 105,12 L105,105 L-5,105 Z' fill='black' filter='url(%23bm)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@media (min-width: 640px) {
+  .sm\:mask-organic-curve-side {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M28,-5 C12,30 -5,60 14,105 L105,105 L105,-5 Z' fill='black' filter='url(%23b)'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M28,-5 C12,30 -5,60 14,105 L105,105 L105,-5 Z' fill='black' filter='url(%23b)'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
